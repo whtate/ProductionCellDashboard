@@ -1,0 +1,554 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "color": "#263238",
+            "fontSize": "26px",
+            "fontWeight": "bold"
+          },
+          "text": "Maintenance Overview"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "basis": "35px",
+          "shrink": 0
+        },
+        "props": {
+          "text": "Preventive maintenance and equipment runtime status"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Runtime Hours",
+                  "textStyle": {
+                    "color": "#546E7A",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]ProductionCell/Maintenance/RuntimeHours"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "numberFormat({value}, \"0.0\") + \" hr\"",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#263238",
+                    "fontSize": "28px",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Runtime Hours"
+            },
+            "position": {
+              "basis": "240px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8p",
+                "borderColor": "#CFD8DC",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "borderWidth": "1px",
+                "margin": "6px",
+                "padding": "16px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Cycles Since Maintenance",
+                  "textStyle": {
+                    "color": "#546E7A",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]ProductionCell/Maintenance/CyclesSinceMaintenance"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#263238",
+                    "fontSize": "28px",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Cycles Since Maintenance"
+            },
+            "position": {
+              "basis": "240px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8p",
+                "borderColor": "#CFD8DC",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "borderWidth": "1px",
+                "margin": "6px",
+                "padding": "16px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Maintenance Threshold",
+                  "textStyle": {
+                    "color": "#546E7A",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]ProductionCell/Maintenance/MaintenanceThreshold"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "(toStr({value}) + \" cycles\")",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#263238",
+                    "fontSize": "28px",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Maintenance Threshold"
+            },
+            "position": {
+              "basis": "240px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8p",
+                "borderColor": "#CFD8DC",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "borderWidth": "1px",
+                "margin": "6px",
+                "padding": "16px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Recent Fault Count",
+                  "textStyle": {
+                    "color": "#546E7A",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]ProductionCell/Maintenance/RecentFaultCount"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#263238",
+                    "fontSize": "28px",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Recent Fault Count"
+            },
+            "position": {
+              "basis": "240px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8p",
+                "borderColor": "#CFD8DC",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "borderWidth": "1px",
+                "margin": "6px",
+                "padding": "16px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "150px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Maintenance Status"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": "220px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]ProductionCell/Maintenance/MaintenanceDue"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if(\r\n\t{value},\r\n\t\"Maintenance/Due\",\r\n\t\"Maintenance/Normal\"\r\n)",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]ProductionCell/Maintenance/MaintenanceDue"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if({value}, \"MAINTENANCE DUE\", \"NORMAL\")",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "padding": "10px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "70px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Maintenance Interval Used"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Progress"
+            },
+            "position": {
+              "align": "stretch",
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "(\r\n    toFloat(\r\n        tag(\"[default]ProductionCell/Maintenance/CyclesSinceMaintenance\")\r\n    )\r\n    /\r\n    toFloat(\r\n        tag(\"[default]ProductionCell/Maintenance/MaintenanceThreshold\")\r\n    )\r\n) * 100"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "bar": {
+                "height": "28px"
+              },
+              "valueDisplay": {
+                "enabled": true,
+                "format": "0.##%"
+              }
+            },
+            "type": "ia.display.progress"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "basis": "55px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.tag.writeBlocking(\n    \t[\n        \t\"[default]ProductionCell/Maintenance/CyclesSinceMaintenance\",\n        \t\"[default]ProductionCell/Maintenance/MaintenanceDue\",\n        \t\"[default]ProductionCell/Maintenance/RecentFaultCount\"\n    \t],\n    \t[\n        \t0,\n        \tFalse,\n        \t0\n    \t]\n\t)\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "210px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#546E7A",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "marginTop": "10px"
+              },
+              "text": "Complete Maintenance"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_2"
+        },
+        "position": {
+          "basis": "65px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "flex-end"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#F4F6F8",
+        "overflow": "hidden",
+        "padding": "20px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

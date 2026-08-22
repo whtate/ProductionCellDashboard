@@ -1,0 +1,95 @@
+{
+  "pages": {
+    "/Maintenance": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 210,
+            "viewParams": {},
+            "viewPath": "Navigation"
+          }
+        ]
+      },
+      "title": "Maintenance",
+      "viewPath": "Maintenance"
+    },
+    "/OperatorHMI": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 210,
+            "viewParams": {},
+            "viewPath": "Navigation"
+          }
+        ]
+      },
+      "title": "OperatorHMI",
+      "viewPath": "OperatorHMI"
+    },
+    "/Trends": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 210,
+            "viewParams": {},
+            "viewPath": "Navigation"
+          }
+        ]
+      },
+      "title": "Trends",
+      "viewPath": "Trends"
+    },
+    "/alarms": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 150,
+            "viewParams": {},
+            "viewPath": "Navigation"
+          }
+        ]
+      },
+      "title": "Alarms",
+      "viewPath": "Alarms"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom"
+  }
+}

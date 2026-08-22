@@ -1,0 +1,231 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 210
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "page": "/OperatorHMI"
+              },
+              "scope": "C",
+              "type": "nav"
+            }
+          }
+        },
+        "meta": {
+          "name": "Overview"
+        },
+        "position": {
+          "basis": "48px",
+          "shrink": 0
+        },
+        "props": {
+          "image": {
+            "style": {
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#D8D8D8",
+              "borderStyle": "solid",
+              "justifyContent": "flex-start"
+            }
+          },
+          "justify": "start",
+          "primary": false,
+          "style": {
+            "borderBottomColor": "#D8D8D8",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": "1px",
+            "borderLeftColor": "#D8D8D8",
+            "borderLeftStyle": "hidden",
+            "borderRightColor": "#D8D8D8",
+            "borderRightStyle": "solid",
+            "borderRightWidth": "1px",
+            "borderTopColor": "#D8D8D8",
+            "borderTopStyle": "hidden",
+            "color": "#333333",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "paddingLeft": "16px",
+            "paddingRight": "10px"
+          },
+          "text": "OVERVIEW"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "page": "/Trends"
+              },
+              "scope": "C",
+              "type": "nav"
+            }
+          }
+        },
+        "meta": {
+          "name": "Historical Trends"
+        },
+        "position": {
+          "basis": "48px",
+          "shrink": 0
+        },
+        "props": {
+          "image": {
+            "style": {
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#D8D8D8",
+              "borderStyle": "solid",
+              "justifyContent": "flex-start"
+            }
+          },
+          "justify": "start",
+          "primary": false,
+          "style": {
+            "borderBottomColor": "#D8D8D8",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": "1px",
+            "borderLeftColor": "#D8D8D8",
+            "borderLeftStyle": "hidden",
+            "borderRightColor": "#D8D8D8",
+            "borderRightStyle": "solid",
+            "borderRightWidth": "1px",
+            "borderTopColor": "#D8D8D8",
+            "borderTopStyle": "hidden",
+            "color": "#333333",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "paddingLeft": "16px",
+            "paddingRight": "10px"
+          },
+          "text": "HISTORICAL TRENDS"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "page": "/alarms"
+              },
+              "scope": "C",
+              "type": "nav"
+            }
+          }
+        },
+        "meta": {
+          "name": "Alarms"
+        },
+        "position": {
+          "basis": "48px",
+          "shrink": 0
+        },
+        "props": {
+          "image": {
+            "style": {
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#D8D8D8",
+              "borderStyle": "solid",
+              "justifyContent": "flex-start"
+            }
+          },
+          "justify": "start",
+          "primary": false,
+          "style": {
+            "borderBottomColor": "#D8D8D8",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": "1px",
+            "borderLeftColor": "#D8D8D8",
+            "borderLeftStyle": "hidden",
+            "borderRightColor": "#D8D8D8",
+            "borderRightStyle": "solid",
+            "borderRightWidth": "1px",
+            "borderTopColor": "#D8D8D8",
+            "borderTopStyle": "hidden",
+            "color": "#333333",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "paddingLeft": "16px",
+            "paddingRight": "10px"
+          },
+          "text": "ALARMS"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "page": "/Maintenance"
+              },
+              "scope": "C",
+              "type": "nav"
+            }
+          }
+        },
+        "meta": {
+          "name": "Maintenance"
+        },
+        "position": {
+          "basis": "48px",
+          "shrink": 0
+        },
+        "props": {
+          "image": {
+            "style": {
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#D8D8D8",
+              "borderStyle": "solid",
+              "justifyContent": "flex-start"
+            }
+          },
+          "justify": "start",
+          "primary": false,
+          "style": {
+            "borderBottomColor": "#D8D8D8",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": "1px",
+            "borderLeftColor": "#D8D8D8",
+            "borderLeftStyle": "hidden",
+            "borderRightColor": "#D8D8D8",
+            "borderRightStyle": "solid",
+            "borderRightWidth": "1px",
+            "borderTopColor": "#D8D8D8",
+            "borderTopStyle": "hidden",
+            "color": "#333333",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "paddingLeft": "16px",
+            "paddingRight": "10px"
+          },
+          "text": "MAINTENANCE"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "width": "210px"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#F4F4F4",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

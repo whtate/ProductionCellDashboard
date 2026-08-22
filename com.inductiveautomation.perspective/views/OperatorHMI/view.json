@@ -1,0 +1,2230 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "text": "Automated Production Cell - Operator HMI",
+              "textStyle": {
+                "fontSize": 28,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[System]Gateway/Alarming/Active and Unacked"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if({value} \u003d 0,\r\n\t\"Alarms/Normal\",\r\n\t\"Alarms/Active\"\r\n\t)",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[System]Gateway/Alarming/Active and Unacked"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "\"Active Alarms: \" + toStr({value})",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#ECEFF1",
+                "borderBottomLeftRadius": "6px",
+                "borderBottomRightRadius": "6px",
+                "borderTopLeftRadius": "6px",
+                "borderTopRightRadius": "6px",
+                "fontWeight": "bold",
+                "paddingLeft": "12px",
+                "paddingRight": "12px"
+              },
+              "textStyle": {
+                "fontSize": "20px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "HeaderRowFlex"
+        },
+        "position": {
+          "basis": "55px",
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Equipment Status"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "fontSize": 20,
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  },
+                  "text": "Equipment Status"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "MachineRunning"
+                    },
+                    "position": {
+                      "basis": "170px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Machine Running:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Machine Running Boolean"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.backgroundColor": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/MachineRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"#4CAF50\", \"#9E9E9E\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        },
+                        "persistent": false
+                      },
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/MachineRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if(toBoolean({value}), \"Status/status-running\", \"Status/status-stopped\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/MachineRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"RUNNING\", \"STOPPED\")\r\n",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {}
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_MachineRunning"
+                },
+                "position": {
+                  "basis": "42px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Machine Faulted"
+                    },
+                    "position": {
+                      "basis": "170px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Machine Faulted:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Machine Faulted Boolean"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/MachineFaulted"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"Status/status-fault\", \"Status/status-ok\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/MachineFaulted"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"FAULT\", \"OK\")\r\n",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {}
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_MachineFaulted"
+                },
+                "position": {
+                  "basis": "42px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Conveyor Running"
+                    },
+                    "position": {
+                      "basis": "170px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Conveyor Running:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Conveyor Running Boolean"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/ConveyorRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"Status/status-running\", \"Status/status-stopped\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/ConveyorRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"RUNNING\", \"STOPPED\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {}
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_ConveyorRunning"
+                },
+                "position": {
+                  "basis": "42px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Inspection Station"
+                    },
+                    "position": {
+                      "basis": "170px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Inspection Station:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Inspection Station Boolean"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/InspectionStationRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"Status/status-running\", \"Status/status-stopped\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/InspectionStationRunning"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"ACTIVE\", \"IDLE\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {}
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_InspectionStation"
+                },
+                "position": {
+                  "basis": "42px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "System Healthy"
+                    },
+                    "position": {
+                      "basis": "170px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "System Healthy:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "System Healthy Boolean"
+                    },
+                    "position": {
+                      "basis": "110px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/SystemHealthy"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"Status/status-ok\", \"Status/status-fault\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Equipment/SystemHealthy"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"HEALTHY\", \"CHECK\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {}
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_SystemHealthy"
+                },
+                "position": {
+                  "basis": "42px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "EquipmentStatusFlex"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 2
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Operator Controls"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "fontSize": 20,
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  },
+                  "text": "Operator Controls"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.tag.writeBlocking(\n    [\n        \"[default]ProductionCell/Control/StartCommand\",\n        \"[default]ProductionCell/Control/StopCommand\",\n        \"[default]ProductionCell/Equipment/MachineRunning\",\n        \"[default]ProductionCell/Equipment/ConveyorRunning\",\n        \"[default]ProductionCell/Equipment/InspectionStationRunning\",\n        \"[default]ProductionCell/Equipment/MachineFaulted\",\n        \"[default]ProductionCell/Equipment/SystemHealthy\"\n    ],\n    [\n        True,\n        False,\n        True,\n        True,\n        True,\n        False,\n        True\n    ]\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_StartLine"
+                },
+                "position": {
+                  "basis": "48px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginBottom": "10px",
+                    "marginLeft": "12px",
+                    "marginRight": "12px",
+                    "marginTop": "0px"
+                  },
+                  "text": "Start Line"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.tag.writeBlocking(\n    [\n        \"[default]ProductionCell/Control/StartCommand\",\n        \"[default]ProductionCell/Control/StopCommand\",\n        \"[default]ProductionCell/Equipment/MachineRunning\",\n        \"[default]ProductionCell/Equipment/ConveyorRunning\",\n        \"[default]ProductionCell/Equipment/InspectionStationRunning\"\n    ],\n    [\n        False,\n        True,\n        False,\n        False,\n        False\n    ]\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_StopLine"
+                },
+                "position": {
+                  "basis": "48px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginBottom": "10px",
+                    "marginLeft": "12px",
+                    "marginRight": "12px",
+                    "marginTop": "0px"
+                  },
+                  "text": "Stop Line"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.tag.writeBlocking(\n    [\n        \"[default]ProductionCell/Equipment/MachineFaulted\",\n        \"[default]ProductionCell/AGV/VehicleFault\"\n    ],\n    [\n        False,\n        False\n    ]\n\t)\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_ResetFaults"
+                },
+                "position": {
+                  "basis": "48px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginBottom": "10px",
+                    "marginLeft": "12px",
+                    "marginRight": "12px",
+                    "marginTop": "0px"
+                  },
+                  "text": "Reset Faults"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.tag.writeBlocking(\n    \t[\n        \t\"[default]ProductionCell/Production/TotalParts\",\n        \t\"[default]ProductionCell/Production/GoodParts\",\n        \t\"[default]ProductionCell/Production/RejectedParts\",\n        \t\"[default]ProductionCell/Production/ProductionRate\",\n\n        \t\"[default]ProductionCell/Quality/DefectRate\",\n        \t\"[default]ProductionCell/Quality/FirstPassYield\",\n        \t\"[default]ProductionCell/Quality/RejectReason\",\n\n        \t\"[default]ProductionCell/Metrics/Availability\",\n       \t\t\"[default]ProductionCell/Metrics/Performance\",\n        \t\"[default]ProductionCell/Metrics/Quality\",\n        \t\"[default]ProductionCell/Metrics/OEE\",\n        \t\"[default]ProductionCell/Metrics/DowntimeMinutes\",\n\n        \t\"[default]ProductionCell/Inventory/RawMaterialInventory\",\n        \t\"[default]ProductionCell/Inventory/FinishedGoodsInventory\",\n        \t\"[default]ProductionCell/Inventory/RejectInventory\",\n        \t\"[default]ProductionCell/Inventory/LowMaterialWarning\",\n        \t\"[default]ProductionCell/Inventory/InventoryFullWarning\",\n        \t\n        \t\"[default]ProductionCell/AGV/VehicleState\",\n        \t\"[default]ProductionCell/AGV/VehicleLocation\",\n        \t\"[default]ProductionCell/AGV/VehicleBattery\",\n        \t\"[default]ProductionCell/AGV/VehicleLoadStatus\",\n        \t\"[default]ProductionCell/AGV/VehicleFault\",\n        \t\"[default]ProductionCell/AGV/Charging\",\n        \t\"[default]ProductionCell/AGV/MissionStep\",\n        \t\"[default]ProductionCell/AGV/MissionCount\",\n\n        \t\"[default]ProductionCell/Maintenance/CyclesSinceMaintenance\",\n        \t\"[default]ProductionCell/Maintenance/RecentFaultCount\"\n    \t],\n    \t[\n        \t0,\n        \t0,\n        \t0,\n        \t0.0,\n\n        \t0.0,\n        \t100.0,\n        \t\"NONE\",\n\n        \t100.0,\n        \t0.0,\n        \t100.0,\n        \t0.0,\n        \t0.0,\n\n        \t1000,\n        \t0,\n        \t0,\n        \tFalse,\n        \tFalse,\n        \t\n        \t\"IDLE\",\n        \t\"STAGING\",\n        \t100.0,\n        \t\"EMPTY\",\n        \tFalse,\n        \tFalse,\n        \t0,\n        \t0,\n\n        \t0,\n        \t0\n    \t]\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_ResetProduction"
+                },
+                "position": {
+                  "basis": "48px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginBottom": "10px",
+                    "marginLeft": "12px",
+                    "marginRight": "12px",
+                    "marginTop": "0px"
+                  },
+                  "text": "Reset Production"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "ControlButtonFlex"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "MainRowFlex"
+        },
+        "position": {
+          "basis": "180px",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-around",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Process Conditions",
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Process Temperature"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Process Temperature"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "115px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Process/ProcessTemperature"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"0.0\") + \" °F\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_ProcessTemperature"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Temperature Setpoint"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Temperature Setpoint"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "115px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Process/TemperatureSetpoint"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"0.0\") + \" °F\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_TemperatureSetpoint"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Motor Speed"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Motor Speed"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "115px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Process/MotorSpeed"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0\") + \" RPM\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_MotorSpeed"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Cycle Time"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Cycle Time"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "115px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Process/CycleTime"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"0.0\") + \" sec\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_CycleTime"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Target Cycle Time"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Target Cycle Time"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "115px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Process/TargetCycleTime"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"0.0\") + \" sec\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_TargetCycleTime"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Process Pressure"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Process Pressure"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "115px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Process/ProcessPressure"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"0.0\") + \" PSI\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_ProcessPressure"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "ProcessConditionsFlex"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 5
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Production Summary"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Production Summary",
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Total Parts"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Total Parts",
+                          "textStyle": {
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]ProductionCell/Production/TotalParts"
+                              },
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "fontSize": "26px",
+                            "fontWeight": "bold",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Card_TotalParts"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "borderBottomLeftRadius": "4px",
+                        "borderBottomRightRadius": "4p",
+                        "borderColor": "#cfcfcf",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "4px",
+                        "borderTopRightRadius": "4px",
+                        "borderWidth": "1px",
+                        "margin": "4px",
+                        "padding": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Good Parts",
+                          "textStyle": {
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]ProductionCell/Production/GoodParts"
+                              },
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "fontSize": "26px",
+                            "fontWeight": "bold",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Card_GoodParts"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "borderBottomLeftRadius": "4px",
+                        "borderBottomRightRadius": "4p",
+                        "borderColor": "#cfcfcf",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "4px",
+                        "borderTopRightRadius": "4px",
+                        "borderWidth": "1px",
+                        "margin": "4px",
+                        "padding": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Rejected Parts",
+                          "textStyle": {
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]ProductionCell/Production/RejectedParts"
+                              },
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "fontSize": "26px",
+                            "fontWeight": "bold",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Card_RejectedParts"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "borderBottomLeftRadius": "4px",
+                        "borderBottomRightRadius": "4p",
+                        "borderColor": "#cfcfcf",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "4px",
+                        "borderTopRightRadius": "4px",
+                        "borderWidth": "1px",
+                        "margin": "4px",
+                        "padding": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "KpiRow1"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ProductionRate"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Production Rate",
+                          "textStyle": {
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]ProductionCell/Production/ProductionRate"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "numberFormat({value}, \"0\") + \" / hr\"",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "fontSize": "26px",
+                            "fontWeight": "bold",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Card_ProductionRate"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    {[default]ProductionCell/Production/ProductionRate}\r\n        \u003e\u003d {[default]ProductionCell/Production/TargetRate},\r\n    \"KPI/Good\",\r\n    if(\r\n        {[default]ProductionCell/Production/ProductionRate}\r\n            \u003e\u003d {[default]ProductionCell/Production/TargetRate} * 0.85,\r\n        \"KPI/Warning\",\r\n        \"KPI/Bad\"\r\n    )\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "borderBottomLeftRadius": "4px",
+                        "borderBottomRightRadius": "4p",
+                        "borderColor": "#cfcfcf",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "4px",
+                        "borderTopRightRadius": "4px",
+                        "borderWidth": "1px",
+                        "margin": "4px",
+                        "padding": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Defect Rate",
+                          "textStyle": {
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]ProductionCell/Quality/DefectRate"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "numberFormat({value}, \"0.0\") + \"%\"",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "fontSize": "26px",
+                            "fontWeight": "bold",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Card_DefectRate"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    {[default]ProductionCell/Quality/DefectRate} \u003c\u003d 2,\r\n    \"KPI/Good\",\r\n    if(\r\n        {[default]ProductionCell/Quality/DefectRate} \u003c\u003d 5,\r\n        \"KPI/Warning\",\r\n        \"KPI/Bad\"\r\n    )\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "borderBottomLeftRadius": "4px",
+                        "borderBottomRightRadius": "4p",
+                        "borderColor": "#cfcfcf",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "4px",
+                        "borderTopRightRadius": "4px",
+                        "borderWidth": "1px",
+                        "margin": "4px",
+                        "padding": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_1"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "OEE",
+                          "textStyle": {
+                            "fontSize": "15px",
+                            "fontWeight": "normal",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_2"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]ProductionCell/Metrics/OEE"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "numberFormat({value}, \"0.0\") + \"%\"",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "fontSize": "26px",
+                            "fontWeight": "bold",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Card_OEE"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    {[default]ProductionCell/Metrics/OEE} \u003e\u003d 85,\r\n    \"KPI/Good\",\r\n    if(\r\n        {[default]ProductionCell/Metrics/OEE} \u003e\u003d 70,\r\n        \"KPI/Warning\",\r\n        \"KPI/Bad\"\r\n    )\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "borderBottomLeftRadius": "4px",
+                        "borderBottomRightRadius": "4p",
+                        "borderColor": "#cfcfcf",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "4px",
+                        "borderTopRightRadius": "4px",
+                        "borderWidth": "1px",
+                        "margin": "4px",
+                        "padding": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "KpiRow2"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "ProductionSummaryFlex"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 6
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "SecondRowFlex"
+        },
+        "position": {
+          "basis": "180px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Inventory Status",
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Raw Material Inventory"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Raw Material Inventory"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Inventory/RawMaterialInventory"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_RawMaterial"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Finished Goods Inventory"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Finished Goods Inventory"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Inventory/FinishedGoodsInventory"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_FinishedGoods"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Reject Inventory"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Reject Inventory"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/Inventory/RejectInventory"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_RejectInventory"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "InventoryStatusFlex"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "AGV Status"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "AGV Status",
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Vehicle State"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Vehicle State"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "case(\r\n    {[default]ProductionCell/AGV/VehicleState},\r\n\r\n    \"IDLE\", \"AGV/Idle\",\r\n    \"DELIVERING\", \"AGV/Delivering\",\r\n    \"CHARGING\", \"AGV/Charging\",\r\n    \"FAULT\", \"AGV/Fault\",\r\n\r\n    \"AGV/Idle\"\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/AGV/VehicleState"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "marginRight": "8px"
+                      },
+                      "textStyle": {
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_VehicleState"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Vehicle Location"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Vehicle Location"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/AGV/VehicleLocation"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AGV/Idle",
+                        "marginRight": "8px"
+                      },
+                      "textStyle": {
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_VehicleLocation"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Battery"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Battery"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    {[default]ProductionCell/AGV/VehicleBattery} \u003e 50,\r\n    \"AGV/BatteryGood\",\r\n    if(\r\n        {[default]ProductionCell/AGV/VehicleBattery} \u003e\u003d 20,\r\n        \"AGV/BatteryWarning\",\r\n        \"AGV/BatteryLow\"\r\n    )\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/AGV/VehicleBattery"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"0\") + \"%\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "marginRight": "8px"
+                      },
+                      "textStyle": {
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_Battery"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Load Status"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Load Status"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "case(\r\n    {[default]ProductionCell/AGV/VehicleLoadStatus},\r\n    \"LOADED\", \"AGV/LoadLoaded\",\r\n    \"EMPTY\", \"AGV/LoadEmpty\",\r\n    \"AGV/Empty\"\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/AGV/VehicleLoadStatus"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "marginRight": "8px"
+                      },
+                      "textStyle": {
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_LoadStatus"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Fault Status"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Fault Status"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    {[default]ProductionCell/AGV/VehicleFault},\r\n    \"AGV/Fault\",\r\n    \"AGV/Idle\"\r\n)"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]ProductionCell/AGV/VehicleFault"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "if({value}, \"FAULT\", \"OK\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "marginRight": "8px"
+                      },
+                      "textStyle": {
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Row_FaultStatus"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "AGVStatusFlex"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "ThirdRowFlex"
+        },
+        "position": {
+          "basis": "175px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "paddingLeft": "12px",
+        "paddingRight": "12px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

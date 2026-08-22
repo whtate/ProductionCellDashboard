@@ -1,0 +1,7 @@
+{
+  "title": "Simulated Automated Production Cell Dashboard",
+  "description": "A simulated Ignition SCADA/HMI project for monitoring a manufacturing production cell, tracking production counts, quality, downtime, inventory flow, alarms, and performance metrics using simulated device tags.",
+  "enabled": true,
+  "inheritable": false,
+  "parent": ""
+}

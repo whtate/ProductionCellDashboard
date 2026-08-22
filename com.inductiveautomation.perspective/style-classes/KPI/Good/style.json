@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#E8F5E9",
+      "borderColor": "#4caf50",
+      "borderStyle": "solid",
+      "borderWidth": "2px",
+      "borderTopLeftRadius": "6px",
+      "borderTopRightRadius": "6px",
+      "borderBottomLeftRadius": "6px",
+      "borderBottomRightRadius": "6px",
+      "boxShadow": "boxShadow: 0px 1px 3px rgba(0,0,0,0.15)",
+      "color": "1b5e20"
+    }
+  }
+}
