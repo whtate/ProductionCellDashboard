@@ -1,0 +1,39 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
+
+# Logs, caches, temporary files
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+
+# Ignition Gateway artifacts that do not belong in a project repository
+*.gwbk
+*.idb
+*.modl
+*.zip
+data/
+logs/
+temp/
+.resources/
+
+# Credentials, certificates and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.crt
+*.cer
+secrets/
+

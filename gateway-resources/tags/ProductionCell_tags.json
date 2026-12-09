@@ -1,0 +1,575 @@
+{
+  "name": "ProductionCell",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "AGV",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "VehicleBattery",
+          "defaultValue": "100.0",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "name": "MissionStep",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "VehicleLocation",
+          "defaultValue": "STAGING",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "VehicleDestination",
+          "defaultValue": "NONE",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "alarms": [
+            {
+              "setpointA": 1.0,
+              "notes": "AGV fault detected. Inspect vehicle status before resuming operation.",
+              "name": "AGV Fault",
+              "label": "AGV Fault",
+              "priority": "High",
+              "displayPath": "Production Cell / AGV"
+            }
+          ],
+          "name": "VehicleFault",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "VehicleLoadStatus",
+          "defaultValue": "EMPTY",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "VehicleState",
+          "defaultValue": "IDLE",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "Charging",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "MissionCount",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Control",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "SimulationEnabled",
+          "defaultValue": true,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "StartCommand",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "StopCommand",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "ResetFaultCommand",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "AutoMode",
+          "defaultValue": true,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "ResetProductionCommand",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "MaintenanceMode",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Downtime",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "DateTime",
+          "name": "DowntimeStart",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "DowntimeReason",
+          "defaultValue": "NONE",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "DowntimeActive",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Equipment",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "ConveyorRunning",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "alarms": [
+            {
+              "setpointA": 1.0,
+              "ackPipeline": "",
+              "notes": "Production machine fault detected. Inspect equipment before restarting.",
+              "name": "Machine Fault",
+              "label": "Machine Fault",
+              "priority": "High",
+              "displayPath": "Production Cell / Equipment"
+            }
+          ],
+          "name": "MachineFaulted",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "SystemHealthy",
+          "defaultValue": true,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "InspectionStationRunning",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "MachineRunning",
+          "defaultValue": false,
+          "tagType": "AtomicTag",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "RejectInventory",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "alarms": [
+            {
+              "setpointA": 1.0,
+              "notes": "Finished-goods inventory has reached its configured capacity.",
+              "name": "Finished Goods Inventory Full",
+              "label": "Finished Goods Inventory Full",
+              "priority": "Medium",
+              "displayPath": "Production Cell / Inventory"
+            }
+          ],
+          "name": "InventoryFullWarning",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "alarms": [
+            {
+              "mode": "BelowValue",
+              "setpointA": 100.0,
+              "notes": "Raw material inventory is below the replenishment threshold.",
+              "name": "Low Raw Material",
+              "label": "Low Raw Material",
+              "priority": "Medium",
+              "displayPath": "Production Cell / Inventory"
+            }
+          ],
+          "name": "RawMaterialInventory",
+          "defaultValue": 1000,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "RawMaterialCapacity",
+          "defaultValue": 1000,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "InventoryCapacity",
+          "defaultValue": 1000,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "FinishedGoodsCapacity",
+          "defaultValue": 1000,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "RejectCapacity",
+          "defaultValue": 250,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "LowMaterialWarning",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "FinishedGoodsInventory",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Maintenance",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "MaintenanceThreshold",
+          "defaultValue": 1000,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "alarms": [
+            {
+              "setpointA": 1.0,
+              "notes": "Preventative maintenance threshold has been reached.",
+              "name": "Maintenance Due",
+              "label": "Preventative Maintenance Due",
+              "priority": "Medium",
+              "displayPath": "Production Cell / Maintenance"
+            }
+          ],
+          "name": "MaintenanceDue",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "CyclesSinceMaintenance",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "RecentFaultCount",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "RuntimeHours",
+          "defaultValue": 0.0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Metrics",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "Quality",
+          "defaultValue": 100.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "Performance",
+          "defaultValue": 0.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "DowntimeMinutes",
+          "defaultValue": 0.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "Availability",
+          "defaultValue": 100.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "OEE",
+          "defaultValue": 0.0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Process",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "ProcessPressure",
+          "defaultValue": 35.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "CycleTime",
+          "defaultValue": 4.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "MotorSpeed",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "historicalDeadband": 0.1,
+          "historyProvider": "ProductionCellHistorian",
+          "name": "TemperatureSetpoint",
+          "historyEnabled": true,
+          "defaultValue": 85.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "historyTimeDeadband": 0,
+          "dataType": "Float4",
+          "historyProvider": "ProductionCellHistorian",
+          "historicalDeadband": 0.1,
+          "alarms": [
+            {
+              "mode": "AboveValue",
+              "setpointA": 90.0,
+              "notes": "Process temperature exceeded the acceptable operating limit.",
+              "name": "High Process Temperature",
+              "label": "High Process Temperature",
+              "priority": "High",
+              "displayPath": "Production Cell / Process"
+            }
+          ],
+          "name": "ProcessTemperature",
+          "historyEnabled": true,
+          "defaultValue": 72.5,
+          "includeMetadata": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "TargetCycleTime",
+          "defaultValue": 4.0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Production",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "CurrentShift",
+          "defaultValue": "DAY",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "TotalParts",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "RejectedParts",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "TargetRate",
+          "defaultValue": 900.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "ShiftTarget",
+          "defaultValue": 800,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "name": "GoodParts",
+          "defaultValue": 0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "ProductionRate",
+          "defaultValue": 0.0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    },
+    {
+      "name": "Quality",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "name": "FirstPassYield",
+          "defaultValue": 100.0,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "TemperatureOutOfRange",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "String",
+          "name": "RejectReason",
+          "defaultValue": "NONE",
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "name": "CycleTimeOutOfRange",
+          "defaultValue": false,
+          "tagType": "AtomicTag"
+        },
+        {
+          "valueSource": "memory",
+          "dataType": "Float4",
+          "alarms": [
+            {
+              "mode": "AboveValue",
+              "setpointA": 5.0,
+              "notes": "Defect rate exceeded the acceptable threshold",
+              "name": "High Defect Rate",
+              "label": "High Defect Rate",
+              "priority": "High",
+              "displayPath": "Production Cell / Quality"
+            }
+          ],
+          "name": "DefectRate",
+          "defaultValue": 0.0,
+          "tagType": "AtomicTag"
+        }
+      ]
+    }
+  ]
+}
